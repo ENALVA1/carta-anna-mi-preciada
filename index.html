@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Доброе утро, моя Анна</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: #f3e2c7;
+      color: #5a4330;
+      display: flex;
+      justify-content: center;
+      padding: 40px 10px;
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .page {
+      max-width: 850px;
+      width: 100%;
+      background: #fbf6ee;
+      margin: 0 auto;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      padding: 70px 80px 80px;
+      position: relative;
+      overflow: hidden;
+
+      /* efecto fade-in de toda la carta */
+      opacity: 0;
+      transform: translateY(25px);
+      animation: pageFade 1.3s ease-out forwards;
+    }
+
+    @keyframes pageFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .date {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #b79a7d;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 44px;
+      letter-spacing: 0.03em;
+      color: #7a5330;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: #b17c4a;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      margin: 0 auto 40px;
+      background: #d0b697;
+    }
+
+    .main-block,
+    .second-block {
+      border-left: 3px solid #d8b57f;
+      background: #fbf4e6;
+      padding: 30px 35px;
+      margin-bottom: 35px;
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    .main-block p + p,
+    .second-block p + p {
+      margin-top: 12px;
+    }
+
+    .quote {
+      text-align: center;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.8;
+      color: #8c6642;
+      margin-bottom: 30px;
+    }
+
+    .quote span {
+      display: block;
+      margin-top: 8px;
+    }
+
+    .bottom-line {
+      width: 70%;
+      height: 1px;
+      background: #e0c7a4;
+      margin: 25px auto 20px;
+    }
+
+    .signature-block {
+      text-align: right;
+      margin-top: 5px;
+    }
+
+    .signature-title {
+      font-size: 26px;
+      color: #a66c3b;
+      margin-bottom: 5px;
+    }
+
+    .signature-sub {
+      font-size: 14px;
+      color: #b79a7d;
+    }
+
+    /* BOTÓN DE MENSAJE SECRETO */
+    .secret-btn {
+      margin: 10px auto 0;
+      display: block;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: #c69567;
+      color: #fbf6ee;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    .secret-btn:hover {
+      background: #b37f4d;
+      transform: translateY(-1px);
+    }
+
+    .secret-message {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.6s ease, opacity 0.6s ease;
+      margin-top: 0;
+      font-size: 17px;
+      text-align: center;
+      color: #7d5537;
+    }
+
+    .secret-message.open {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 15px;
+    }
+
+    /* FLORES SVG (decoración) */
+    .flower {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.9;
+      transform-origin: center;
+    }
+
+    .flower-lilies {
+      top: -40px;
+      left: -40px;
+      width: 260px;
+      transform: rotate(-6deg);
+    }
+
+    .flower-lilies svg,
+    .flower-lilac svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .flower-lilac {
+      bottom: -60px;
+      right: -30px;
+      width: 240px;
+      transform: rotate(8deg);
+    }
+
+    /* Animación más suave al activar flotación */
+    .floating .flower-lilies {
+      animation: float1 9s ease-in-out infinite alternate;
+    }
+
+    .floating .flower-lilac {
+      animation: float2 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes float1 {
+      0%   { transform: translateY(0px) rotate(-6deg); }
+      50%  { transform: translateY(8px) translateX(3px) rotate(-4deg); }
+      100% { transform: translateY(-6px) translateX(-3px) rotate(-7deg); }
+    }
+
+    @keyframes float2 {
+      0%   { transform: translateY(0px) rotate(8deg); }
+      50%  { transform: translateY(-10px) translateX(-3px) rotate(5deg); }
+      100% { transform: translateY(6px) translateX(2px) rotate(9deg); }
+    }
+
+    /* Botón inferior derecho (flores + música) */
+    .floating-btn {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #9a6e47;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .floating-btn-inner {
+      width: 20px;
+      height: 20px;
+      position: relative;
+    }
+
+    /* icono play por defecto */
+    .floating-btn-inner::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-40%, -50%);
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 11px solid #fef5e8;
+      transition: .3s ease;
+    }
+
+    /* icono pausa cuando está sonando */
+    .floating.playing .floating-btn-inner::before {
+      border: none;
+      width: 4px;
+      height: 12px;
+      background: #fef5e8;
+      box-shadow: 6px 0 0 #fef5e8;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 40px 25px 80px;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      .main-block,
+      .second-block {
+        padding: 20px 18px;
+        font-size: 16px;
+      }
+      .flower-lilies {
+        top: -60px;
+        left: -60px;
+        width: 210px;
+      }
+      .flower-lilac {
+        bottom: -80px;
+        right: -40px;
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper" id="cardWrapper">
+
+  <!-- DECORACIÓN: LIRIOS BLANCOS -->
+  <div class="flower flower-lilies">
+    <svg viewBox="0 0 200 260">
+      <!-- Papel envolvente -->
+      <path d="M60 250 L100 40 L140 250 Z" fill="#d3ece6" />
+      <path d="M70 250 L100 70 L130 250 Z" fill="#e6f4f0" />
+
+      <!-- Tallos -->
+      <rect x="96" y="70" width="4" height="150" fill="#498f5a" />
+      <rect x="105" y="90" width="4" height="130" fill="#3f7f4f" />
+      <rect x="88" y="95" width="4" height="125" fill="#4e955e" />
+
+      <!-- Hojas -->
+      <path d="M100 120 C65 115, 55 140, 60 165 C78 150, 88 140, 100 135 Z"
+            fill="#64a46e" />
+      <path d="M103 135 C140 130, 150 150, 145 172 C128 160, 118 150, 103 145 Z"
+            fill="#5ca268" />
+      <path d="M92 150 C60 155, 50 175, 55 195 C72 185, 82 178, 92 170 Z"
+            fill="#5b9b64" />
+
+      <!-- Flor central tipo lirio -->
+      <g transform="translate(100,80)">
+        <path d="M0 0 C-10 -30,-5 -50,0 -60 C5 -50,10 -30,0 0 Z" fill="#fdfdfd" />
+        <path d="M0 0 C-18 -10,-32 -8,-40 0 C-25 3,-12 8,0 0 Z" fill="#f8fafb" />
+        <path d="M0 0 C18 -10,32 -8,40 0 C25 3,12 8,0 0 Z" fill="#f8fafb" />
+        <path d="M0 0 C-10 20,-8 32,0 40 C3 28,5 18,0 0 Z" fill="#f4f6f7" />
+        <circle cx="0" cy="-5" r="4" fill="#f4e0a2" />
+        <rect x="-1" y="-12" width="2" height="14" fill="#e2c26e" />
+        <circle cx="-4" cy="-15" r="1.4" fill="#d1a848" />
+        <circle cx="4" cy="-16" r="1.4" fill="#d1a848" />
+        <circle cx="0" cy="-18" r="1.4" fill="#d1a848" />
+      </g>
+
+      <!-- Flor izquierda -->
+      <g transform="translate(80,100) rotate(-18)">
+        <path d="M0 0 C-10 -28,-6 -46,0 -54 C5 -45,10 -28,0 0 Z" fill="#ffffff" />
+        <path d="M0 0 C-18 -9,-30 -6,-36 2 C-23 4,-11 8,0 0 Z" fill="#f6f8f9" />
+        <path d="M0 0 C10 18,8 30,2 38 C0 27,-2 18,0 0 Z" fill="#f1f3f5" />
+        <circle cx="0" cy="-4" r="3.5" fill="#f3dd9f" />
+      </g>
+
+      <!-- Flor derecha -->
+      <g transform="translate(120,105) rotate(14)">
+        <path d="M0 0 C-10 -28,-6 -46,0 -54 C5 -45,10 -28,0 0 Z" fill="#ffffff" />
+        <path d="M0 0 C18 -10,30 -7,36 1 C23 4,11 8,0 0 Z" fill="#f6f8f9" />
+        <path d="M0 0 C-10 18,-8 30,-2 38 C0 27,2 18,0 0 Z" fill="#f1f3f5" />
+        <circle cx="0" cy="-4" r="3.5" fill="#f3dd9f" />
+      </g>
+
+      <!-- Lazo -->
+      <path d="M70 215 C90 205,110 205,130 215 C120 220,110 225,100 228 C90 225,80 220,70 215 Z"
+            fill="#f0e8da" />
+      <circle cx="100" cy="220" r="7" fill="#f7f1e6" />
+    </svg>
+  </div>
+
+  <!-- DECORACIÓN: FLORES LILAS -->
+  <div class="flower flower-lilac">
+    <svg viewBox="0 0 200 260">
+      <!-- Tallos -->
+      <rect x="90" y="110" width="4" height="130" fill="#427749" />
+      <rect x="100" y="120" width="4" height="140" fill="#4b8754" />
+      <rect x="110" y="105" width="4" height="145" fill="#3f6e45" />
+
+      <!-- Hojas -->
+      <path d="M94 150 C65 145,55 165,60 190 C75 178,85 170,94 162 Z"
+            fill="#5a9a63" />
+      <path d="M106 160 C140 150,155 170,150 195 C133 185,120 176,106 168 Z"
+            fill="#5d9866" />
+      <path d="M100 180 C70 190,60 210,68 230 C83 218,92 210,100 201 Z"
+            fill="#568f60" />
+
+      <!-- Cabezas de flores lilas -->
+      <g transform="translate(100,90)">
+        <circle cx="-30" cy="0" r="22" fill="#d2a7ea" />
+        <circle cx="-10" cy="-18" r="22" fill="#d7b1ee" />
+        <circle cx="12" cy="-2" r="22" fill="#cda1e5" />
+        <circle cx="-5" cy="20" r="22" fill="#c497e0" />
+        <path d="M-40 0 Q-30 -8,-20 0 Q-10 8,0 0"
+              stroke="#f0e3ff" stroke-width="2" fill="none" />
+        <path d="M-15 -18 Q-5 -26,5 -18 Q15 -10,25 -18"
+              stroke="#f0e3ff" stroke-width="2" fill="none" />
+        <path d="M-15 18 Q-5 10,5 18 Q15 26,25 18"
+              stroke="#f0e3ff" stroke-width="2" fill="none" />
+      </g>
+
+      <!-- Lazo -->
+      <path d="M80 220 C95 210,105 210,120 220 C110 225,100 230,100 230 C93 228,86 225,80 220 Z"
+            fill="#f3ecf9" />
+      <circle cx="100" cy="222" r="7" fill="#f8f3ff" />
+    </svg>
+  </div>
+
+  <!-- CONTENIDO DE LA CARTA -->
+  <div class="page">
+
+    <div class="date">14 НОЯБРЯ 2025 ГОДА</div>
+
+    <h1>Доброе утро, моя Анна</h1>
+
+    <div class="subtitle">
+      Пусть этот день принесёт тебе особенное тепло.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="main-block">
+      <p>
+        Просыпаться с мыслью о тебе — это лучший подарок,
+        который может дать мне утро. Каждый новый день
+        начинается с твоего образа: твоей улыбки,
+        твоего голоса, твоего света.
+      </p>
+      <p>
+        Ты делаешь мою жизнь теплее, спокойнее и ярче,
+        даже если находишься далеко. Ты — причина,
+        по которой я смотрю на мир с благодарностью.
+      </p>
+    </div>
+
+    <div class="quote">
+      Любовь не нужно искать глазами — её слышит сердце.
+      <span>Она живёт глубже, чем прикосновение: в самой душе.</span>
+    </div>
+
+    <div class="second-block">
+      <p>
+        Пусть сегодняшний день подарит тебе столько же радости,
+        сколько ты даришь мне. Пусть каждое мгновение
+        будет наполнено светом, спокойствием и теплом.
+      </p>
+      <p>
+        Где бы ты ни была, помни: рядом с тобой всегда мои мысли,
+        моё внимание и моя искренняя забота.
+      </p>
+    </div>
+
+    <!-- BOTÓN + MENSAJE SECRETO -->
+    <button class="secret-btn" id="secretBtn">
+      Открыть маленький секрет
+    </button>
+    <div class="secret-message" id="secretMessage">
+      Когда я думаю о будущем, я очень quietly надеюсь,
+      что в нём есть место для нас двоих.
+    </div>
+
+    <div class="bottom-line"></div>
+
+    <div class="signature-block">
+      <div class="signature-title">С глубокой теплотой</div>
+      <div class="signature-sub">От человека, который искренне ценит тебя</div>
+    </div>
+
+    <!-- BOTÓN FLORES + MÚSICA -->
+    <div class="floating-btn" id="floatToggle" title="Цветы и музыка Zoé">
+      <div class="floating-btn-inner"></div>
+    </div>
+
+    <!-- AUDIO: debes poner el archivo MP3 en la misma carpeta -->
+    <!-- Por ejemplo: regalame-tu-corazon.mp3 -->
+    <audio id="bgMusic" preload="auto" loop>
+      <!-- Cambia el nombre del archivo si lo necesitas -->
+      <source src="regalame-tu-corazon.mp3" type="audio/mpeg">
+      <!-- Si el navegador no soporta audio -->
+      Ваш браузер не поддерживает воспроизведение аудио.
+    </audio>
+
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('floatToggle');
+  const wrapper = document.getElementById('cardWrapper');
+  const music = document.getElementById('bgMusic');
+  const secretBtn = document.getElementById('secretBtn');
+  const secretMessage = document.getElementById('secretMessage');
+
+  // Animación de flores + música Zoé
+  toggleBtn.addEventListener('click', () => {
+    wrapper.classList.toggle('floating');
+    toggleBtn.classList.toggle('playing');
+
+    if (music.paused) {
+      music.play().catch(() => {
+        // algunos navegadores requieren interacción extra,
+        // pero igual no rompemos nada si falla
+      });
+    } else {
+      music.pause();
+    }
+  });
+
+  // Mensaje secreto
+  secretBtn.addEventListener('click', () => {
+    secretMessage.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
